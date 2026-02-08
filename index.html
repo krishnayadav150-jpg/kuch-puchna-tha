@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Babuni 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, #ffb6c1, #ffd1dc, #ffe5b4);
+  color: #3a1f2b;
+  display: grid;
+  place-items: center;
+}
+
+.card {
+  width: min(92vw, 720px);
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 24px;
+  padding: 28px 22px 32px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+p {
+  margin: 8px 0 22px;
+  font-size: clamp(1rem, 2.6vw, 1.25rem);
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  background: #ff4d6d;
+  color: white;
+  transition: transform 0.2s ease;
+}
+
+button:hover { transform: scale(1.04); }
+
+.reveal {
+  display: none;
+  margin-top: 22px;
+}
+
+.reveal.show { display: block; }
+
+.photo {
+  width: min(80vw, 360px);
+  max-width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.25);
+  display: block;
+  margin: 0 auto 18px;
+}
+
+.question {
+  font-weight: 600;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+}
+
+audio { display: none; }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Aditi aka Babuni 💖</h1>
+  <p>For a little moment just for us.</p>
+
+  <button id="playBtn">Play & Continue ❤️</button>
+
+  <div class="reveal" id="reveal">
+    <!-- IMPORTANT: keep filename exactly special.jpg -->
+    <img class="photo" src="special.jpg" alt="Special memory" />
+    <div class="question">Will you be my Valentine? 💖</div>
+  </div>
+</div>
+
+<!-- IMPORTANT: keep filename exactly music.mp3 -->
+<audio id="bgAudio" preload="auto">
+  <source src="music.mp3" type="audio/mpeg" />
+</audio>
+
+<script>
+const playBtn = document.getElementById("playBtn");
+const audio = document.getElementById("bgAudio");
+const reveal = document.getElementById("reveal");
+
+playBtn.addEventListener("click", async () => {
+  try {
+    audio.load();       // Safari reliability
+    await audio.play(); // Guaranteed user gesture
+  } catch (err) {
+    alert("Please tap again to enable music ❤️");
+    return;
+  }
+
+  reveal.classList.add("show");
+  playBtn.disabled = true;
+  playBtn.textContent = "Music playing 💖";
+});
+</script>
+
+</body>
+</html>
